@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Twin Worlds Atlas — 96 Scenes · 672 Differences · 4 Modes</title>
+<link rel="stylesheet" href="css/atlas.css">
+</head>
+<body>
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <div class="brand-mark" aria-hidden="true"><span class="bm-a"></span><span class="bm-b"></span></div>
+      <div>
+        <h1>Twin Worlds Atlas</h1>
+        <p>96 hand-seeded scenes · 672 hidden differences · 4 modes</p>
+      </div>
+    </div>
+    <div id="hud" class="hud" hidden>
+      <div class="hud-cell"><label>Scene</label><strong id="hud-scene">—</strong></div>
+      <div class="hud-cell accent"><label>Differences left</label><strong id="hud-left">7</strong></div>
+      <div class="hud-cell"><label>Found</label><strong id="hud-found">0 / 7</strong></div>
+      <div class="hud-cell"><label>Score</label><strong id="hud-score">0</strong></div>
+      <div class="hud-cell"><label>Streak</label><strong id="hud-streak">×0</strong></div>
+      <div class="hud-cell"><label>Lives</label><strong id="hud-lives">♥♥♥</strong></div>
+      <div class="hud-cell"><label>Time</label><strong id="hud-time">0:00</strong></div>
+    </div>
+    <nav id="top-actions">
+      <button id="btn-map" type="button">🗺 Atlas map</button>
+      <button id="btn-awards" type="button">🏆 Awards</button>
+      <button id="btn-sound" type="button" aria-pressed="true">🔊 Sound</button>
+      <button id="btn-help" type="button">? Help</button>
+    </nav>
+  </header>
+
+  <main>
+    <!-- MENU -->
+    <section id="screen-menu" class="screen">
+      <div class="menu-hero">
+        <div class="menu-copy">
+          <p class="eyebrow">A spot-the-difference expedition</p>
+          <h2>Two worlds.<br>Seven lies between them.</h2>
+          <p class="lede">Every scene in the Atlas exists twice — once true, once tampered with.
+          Objects vanish, change colour, creep sideways, grow, shrink, flip, or appear from nowhere.
+          Find every lie before your three hearts run out.</p>
+          <div class="catalog-strip" id="catalog-strip"></div>
+        </div>
+        <div class="mode-grid" id="mode-grid"></div>
+      </div>
+      <div class="theme-ribbon" id="theme-ribbon"></div>
+      <p class="keys-line">Mouse: click either picture &nbsp;·&nbsp; Keyboard: arrow keys move the lens, Enter marks, H hint, P pause, M mute, Esc menu</p>
+    </section>
+
+    <!-- MAP -->
+    <section id="screen-map" class="screen" hidden>
+      <div class="screen-head">
+        <h2>The Atlas — 96 scenes, 12 regions</h2>
+        <p id="map-progress"></p>
+        <button class="ghost" data-goto="menu" type="button">← Back</button>
+      </div>
+      <div id="map-regions"></div>
+    </section>
+
+    <!-- PLAY -->
+    <section id="screen-play" class="screen" hidden>
+      <div class="play-head">
+        <div>
+          <h2 id="play-title">Scene</h2>
+          <p id="play-sub"></p>
+        </div>
+        <div class="play-tools">
+          <div class="pips" id="pips" aria-label="Differences found"></div>
+          <button id="btn-hint" type="button">💡 Hint <span id="hint-count"></span></button>
+          <button id="btn-pause" type="button">⏸ Pause</button>
+          <button id="btn-quit" type="button">✕ Quit</button>
+        </div>
+      </div>
+      <div id="panels">
+        <figure class="panel-wrap">
+          <figcaption><span class="tag tag-true">ORIGINAL</span><span class="panel-note">the world as it was</span></figcaption>
+          <canvas id="panel-a" width="600" height="450"></canvas>
+        </figure>
+        <div class="vs-badge" aria-hidden="true">≠</div>
+        <figure class="panel-wrap">
+          <figcaption><span class="tag tag-twin">THE TWIN</span><span class="panel-note">someone tampered here</span></figcaption>
+          <canvas id="panel-b" width="600" height="450"></canvas>
+        </figure>
+      </div>
+      <p id="play-status" role="status"></p>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="screen-awards" class="screen" hidden>
+      <div class="screen-head">
+        <h2>Awards cabinet</h2>
+        <p id="awards-progress"></p>
+        <button class="ghost" data-goto="menu" type="button">← Back</button>
+      </div>
+      <div id="awards-grid"></div>
+    </section>
+  </main>
+
+  <div id="overlay" hidden>
+    <div class="card" role="dialog" aria-modal="true">
+      <h2 id="card-title"></h2>
+      <div id="card-body"></div>
+      <div class="card-actions" id="card-actions"></div>
+    </div>
+  </div>
+  <div id="toast" hidden></div>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
